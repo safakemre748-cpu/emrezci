@@ -33,6 +33,7 @@ http.createServer(async(req,res)=>{
  try{
  const p=new URL(req.url,'http://localhost').pathname,a=auth(req),u=user(a);
  if(req.method==='GET'){
+ if(p==='/googlebe3c4ede4c01aaae.html'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(fs.readFileSync(path.join(__dirname,'googlebe3c4ede4c01aaae.html')))}
  if(p==='/'||p==='/admin.html'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});return res.end(html)}
  if(p==='/emrezci-v3.js'||p==='/emrezci-v3.css'){res.writeHead(200,{'Content-Type':p.endsWith('.js')?'application/javascript; charset=utf-8':'text/css; charset=utf-8'});return res.end(p.endsWith('.js')?client:css)}
  if(p==='/api/state')return json(res,200,{products:data.products,categoryImages:data.categoryImages,news:data.news,events:data.events.map(e=>({id:e.id,title:e.title,description:e.description,count:e.entries.length,joined:!!u&&e.entries.includes(u.id)})),me:u?{name:u.name,balance:0}:a?.role==='admin'?{admin:true}:null,tickets:visibleTickets(a,u),orders:a?.role==='admin'?data.orders:u?data.orders.filter(o=>o.uid===u.id):[]});
